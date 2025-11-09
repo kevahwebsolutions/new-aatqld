@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Andrew's Airport Transfers - Premium eco-friendly airport transfers in Sunshine Coast and South East QLD">
+    <title>Andrew's Airport Transfers - Premium Transport</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Leaflet.js for Maps -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <a href="#home" class="logo">
+    <img src="images/logo.png" alt="AAT Logo">
+</a>
+                    
+                    <div class="nav-menu" id="navMenu">
+                        <ul class="nav-list">
+                            <li><a href="#home" class="nav-link active">Home</a></li>
+                            <li><a href="#about" class="nav-link">About</a></li>
+                            <li><a href="#fleet" class="nav-link">Fleet</a></li>
+                            <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                            <li><a href="#booking" class="nav-link">Book Now</a></li>
+                            <li><a href="#contact" class="nav-link">Contact</a></li>
+                            <li><a href="#track" class="nav-link btn-track">Track Booking</a></li>
+                        </ul>
+                        <div class="nav-buttons">
+                            <a href="login.html" class="btn-login">
+                                <i class="fas fa-user"></i> Login
+                            </a>
+                            <a href="register.html" class="btn-register">
+                                <i class="fas fa-user-plus"></i> Register
+                            </a>
+                            <a href="tel:+61413331147" class="btn-call">
+                                <i class="fas fa-phone"></i> Call Now
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <button class="nav-toggle" id="navToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="hero-subtitle">Premium Airport Transfers</span>
+                    <span class="hero-main">Australia's Most Trusted</span>
+                    <span class="hero-accent">Eco-Friendly Transport Service</span>
+                </h1>
+                <p class="hero-description">
+                    Experience luxury, reliability, and sustainability with our modern fleet of electric and hybrid vehicles
+                </p>
+                
+                <!-- Quick Booking Form -->
+                <div class="quick-booking">
+                    <div class="booking-tabs">
+                        <button class="tab-btn active" data-service="airport">
+                            <i class="fas fa-plane"></i> Airport Transfer
+                        </button>
+                        <button class="tab-btn" data-service="hourly">
+                            <i class="fas fa-clock"></i> Hourly Booking
+                        </button>
+                        <button class="tab-btn" data-service="business">
+                            <i class="fas fa-briefcase"></i> Business
+                        </button>
+                    </div>
+                    
+                    <form class="quick-booking-form" id="quickBookingForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-map-marker-alt"></i> Pickup Location</label>
+                                <input type="text" id="pickupLocation" placeholder="Enter pickup address or airport" required>
+                                <div class="location-suggestions" id="pickupSuggestions"></div>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-location-dot"></i> Drop-off Location</label>
+                                <input type="text" id="dropoffLocation" placeholder="Enter destination" required>
+                                <div class="location-suggestions" id="dropoffSuggestions"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-calendar"></i> Pickup Date</label>
+                                <input type="date" id="pickupDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-clock"></i> Pickup Time</label>
+                                <input type="time" id="pickupTime" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-users"></i> Passengers</label>
+                                <select id="passengers">
+                                    <option value="1">1 Passenger</option>
+                                    <option value="2">2 Passengers</option>
+                                    <option value="3">3 Passengers</option>
+                                    <option value="4">4 Passengers</option>
+                                    <option value="5">5 Passengers</option>
+                                    <option value="6">6 Passengers</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary btn-book-now">
+                            <i class="fas fa-car"></i> Get Instant Quote
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Features -->
+                <div class="hero-features">
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Safety Guaranteed</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-leaf"></i>
+                        <span>Eco-Friendly Fleet</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-clock"></i>
+                        <span>24/7 Service</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-star"></i>
+                        <span>5-Star Rated</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About Us</h2>
+                <p class="section-subtitle">Feel the difference with Andrew's Airport Transfers</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Your Trusted Partner in Premium Transportation</h3>
+                    <p>
+                        Welcome to Andrew's Airport Transfers, a locally owned and operated business. Andrew and his team 
+                        are your trusted partner in private eco-friendly transfers within the Sunshine Coast and South East QLD.
+                    </p>
+                    <p>
+                        We specialize in providing seamless transportation solutions that ensure affordability, comfort, 
+                        reliability, and convenience for every journey.
+                    </p>
+                    
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-number" data-count="5000">0</span>
+                            <span class="stat-label">Happy Customers</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" data-count="10000">0</span>
+                            <span class="stat-label">Trips Completed</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" data-count="6">0</span>
+                            <span class="stat-label">Luxury Vehicles</span>
+                        </div>
+                    </div>
+                    
+                    <div class="ceo-info">
+                        <div class="ceo-details">
+                            <h4>Andrew Grice</h4>
+                            <p>Founder & CEO</p>
+                            <a href="tel:+61413331147" class="ceo-phone">
+                                <i class="fas fa-phone"></i> +61 413 331 147
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fleet Section -->
+    <section id="fleet" class="fleet">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Fleet</h2>
+                <p class="section-subtitle">Choose from our premium selection of vehicles</p>
+            </div>
+            
+            <div class="fleet-grid">
+                <!-- Vehicle cards will be dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Client Testimonials</h2>
+                <p class="section-subtitle">What our passengers say about us</p>
+            </div>
+            
+            <div class="testimonials-slider" id="testimonialsSlider">
+                <div class="testimonial-card active">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        I was impressed with how fast and efficient my airport transfer was. The vehicle was clean and well-maintained, 
+                        and the driver was courteous and professional. Andrews Airport Transfers made my travel experience stress-free. 
+                        Will definitely use them for my future trips!
+                    </p>
+                    <div class="testimonial-author">
+                        <strong>Emily T.</strong>
+                        <span>Verified Customer</span>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        I've used Andrew's Airport Transfers multiple times, and each experience has been fantastic. 
+                        The drivers are always punctual and the rides are incredibly comfortable. I appreciate the 
+                        reliability and convenience they offer. Highly recommend!
+                    </p>
+                    <div class="testimonial-author">
+                        <strong>Sarah J.</strong>
+                        <span>Verified Customer</span>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        Outstanding service! From the seamless booking process to the quick, smooth ride, 
+                        Andrew's Airport Transfers exceeded my expectations. The attention to detail and 
+                        commitment to safety gave me complete peace of mind. I'll definitely be using them again!
+                    </p>
+                    <div class="testimonial-author">
+                        <strong>Michael R.</strong>
+                        <span>Verified Customer</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonials-nav">
+                <button class="testimonial-nav-btn active" data-slide="0"></button>
+                <button class="testimonial-nav-btn" data-slide="1"></button>
+                <button class="testimonial-nav-btn" data-slide="2"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Pricing</h2>
+                <p class="section-subtitle">Transparent pricing with no hidden fees</p>
+            </div>
+            
+            <div class="pricing-calculator">
+                <h3>Instant Price Calculator</h3>
+                <div id="mapContainer" style="height: 400px; margin: 20px 0;"></div>
+                
+                <div class="calculator-form">
+                    <div class="calc-row">
+                        <input type="text" id="calcPickup" placeholder="Enter pickup location">
+                        <input type="text" id="calcDropoff" placeholder="Enter dropoff location">
+                        <button onclick="calculateRoute()" class="btn-calculate">
+                            <i class="fas fa-calculator"></i> Calculate
+                        </button>
+                    </div>
+                    
+                    <div class="calc-results" id="calcResults" style="display: none;">
+                        <div class="result-item">
+                            <span>Distance:</span>
+                            <strong id="routeDistance">0 km</strong>
+                        </div>
+                        <div class="result-item">
+                            <span>Duration:</span>
+                            <strong id="routeDuration">0 mins</strong>
+                        </div>
+                        <div class="result-item">
+                            <span>Estimated Price:</span>
+                            <strong id="routePrice">$0</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pricing Tables -->
+            <div class="pricing-tables">
+                <h3>Fixed Route Pricing</h3>
+                <div class="route-pricing" id="routePricing">
+                    <!-- Dynamic pricing tables will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="booking-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Book Your Ride</h2>
+                <p class="section-subtitle">Complete your booking in just a few steps</p>
+            </div>
+            
+            <div class="booking-form-container">
+                <form id="fullBookingForm" class="booking-form">
+                    <!-- Step 1: Service Type -->
+                    <div class="form-step active" data-step="1">
+                        <h3>Select Service Type</h3>
+                        <div class="service-options">
+                            <label class="service-option">
+                                <input type="radio" name="serviceType" value="Airport Transfer" checked>
+                                <div class="service-card">
+                                    <i class="fas fa-plane"></i>
+                                    <span>Airport Transfer</span>
+                                </div>
+                            </label>
+                            <label class="service-option">
+                                <input type="radio" name="serviceType" value="Door-to-Door Transfer">
+                                <div class="service-card">
+                                    <i class="fas fa-home"></i>
+                                    <span>Door-to-Door</span>
+                                </div>
+                            </label>
+                            <label class="service-option">
+                                <input type="radio" name="serviceType" value="Hourly Package">
+                                <div class="service-card">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Hourly Package</span>
+                                </div>
+                            </label>
+                            <label class="service-option">
+                                <input type="radio" name="serviceType" value="Business Transfer">
+                                <div class="service-card">
+                                    <i class="fas fa-briefcase"></i>
+                                    <span>Business</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Trip Details -->
+                    <div class="form-step" data-step="2">
+                        <h3>Trip Details</h3>
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label>Pickup Location *</label>
+                                <input type="text" name="pickupLocation" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Dropoff Location *</label>
+                                <input type="text" name="dropoffLocation" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Pickup Date *</label>
+                                <input type="date" name="pickupDate" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Pickup Time *</label>
+                                <input type="time" name="pickupTime" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Flight Number (if applicable)</label>
+                                <input type="text" name="flightNumber" placeholder="e.g., QF123">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Passengers & Luggage -->
+                    <div class="form-step" data-step="3">
+                        <h3>Passengers & Luggage</h3>
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label>Adults *</label>
+                                <select name="adults" required>
+                                    <option value="1">1 Adult</option>
+                                    <option value="2">2 Adults</option>
+                                    <option value="3">3 Adults</option>
+                                    <option value="4">4 Adults</option>
+                                    <option value="5">5 Adults</option>
+                                    <option value="6">6 Adults</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label>Children</label>
+                                <select name="children">
+                                    <option value="0">0 Kids</option>
+                                    <option value="1">1 Kid</option>
+                                    <option value="2">2 Kids</option>
+                                    <option value="3">3 Kids</option>
+                                    <option value="4">4 Kids</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label>Front Facing Child Seats</label>
+                                <select name="frontFacingSeats">
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label>Rear Facing Child Seats</label>
+                                <select name="rearFacingSeats">
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label>Booster Seats</label>
+                                <select name="boosterSeats">
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label>Large Luggage</label>
+                                <input type="number" name="luggageLarge" min="0" value="1">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4: Vehicle Selection -->
+                    <div class="form-step" data-step="4">
+                        <h3>Select Vehicle</h3>
+                        <div class="vehicle-selection" id="vehicleSelection">
+                            <!-- Vehicles will be loaded dynamically -->
+                        </div>
+                    </div>
+                    
+                    <!-- Step 5: Contact Details -->
+                    <div class="form-step" data-step="5">
+                        <h3>Contact Details</h3>
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label>Full Name *</label>
+                                <input type="text" name="customerName" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Email *</label>
+                                <input type="email" name="customerEmail" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Phone *</label>
+                                <input type="tel" name="customerPhone" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Payment Method</label>
+                                <select name="paymentMethod">
+                                    <option value="Cash">Cash on Arrival</option>
+                                    <option value="Credit Card">Credit Card</option>
+                                    <option value="Bank Transfer">Bank Transfer</option>
+                                    <option value="PayID">PayID</option>
+                                </select>
+                            </div>
+                            <div class="form-field full-width">
+                                <label>Special Requirements</label>
+                                <textarea name="specialRequirements" rows="3"></textarea>
+                            </div>
+                            <div class="form-field full-width">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="termsAccepted" required>
+                                    <span>I have read and agree to the terms and conditions</span>
+                                </label>
+                            </div>
+                            <div class="form-field full-width">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="createAccount">
+                                    <span>Create an account for faster future bookings</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Navigation Buttons -->
+                    <div class="form-navigation">
+                        <button type="button" class="btn-prev" onclick="previousStep()">
+                            <i class="fas fa-arrow-left"></i> Previous
+                        </button>
+                        <button type="button" class="btn-next" onclick="nextStep()">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button type="submit" class="btn-submit" style="display: none;">
+                            <i class="fas fa-check"></i> Complete Booking
+                        </button>
+                    </div>
+                    
+                    <!-- Price Summary -->
+                    <div class="price-summary">
+                        <h4>Price Summary</h4>
+                        <div class="price-breakdown">
+                            <div class="price-line">
+                                <span>Base Price:</span>
+                                <strong id="basePrice">$0</strong>
+                            </div>
+                            <div class="price-line">
+                                <span>Extras:</span>
+                                <strong id="extrasPrice">$0</strong>
+                            </div>
+                            <div class="price-line total">
+                                <span>Total:</span>
+                                <strong id="totalPrice">$0</strong>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Track Booking -->
+    <section id="track" class="track-booking">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Track Your Booking</h2>
+                <p class="section-subtitle">Enter your booking reference to check status</p>
+            </div>
+            
+            <div class="track-form">
+                <form id="trackForm">
+                    <div class="track-input-group">
+                        <input type="text" id="bookingReference" placeholder="Booking Reference (e.g., AAT20240101ABC123)" required>
+                        <input type="email" id="bookingEmail" placeholder="Email Address" required>
+                        <button type="submit" class="btn-track">
+                            <i class="fas fa-search"></i> Track
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="tracking-result" id="trackingResult" style="display: none;">
+                    <!-- Tracking results will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Contact Us</h2>
+                <p class="section-subtitle">Get in touch with us anytime</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Location</h3>
+                        <p>Sunshine Coast, Queensland<br>Australia</p>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3>Phone</h3>
+                        <p><a href="tel:+61413331147">+61 413 331 147</a></p>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Email</h3>
+                        <p><a href="mailto:book@aatqld.com">book@aatqld.com</a></p>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Send us a message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" name="phone" placeholder="Your Phone">
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+            
+            <div class="faq-accordion">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        How do I book my transfer?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>You can book your transfer through our website by filling out the booking form, calling us directly at +61 413 331 147, or sending an email to book@aatqld.com.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        How far in advance should I book my transfer?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We recommend booking your transfer at least 24 to 48 hours in advance to ensure availability and accommodate any special requests. For public holidays or special events, booking further in advance is advised.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        What is the cancellation and refund policy?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Cancellations made 24 hours or more before the scheduled pickup time are fully refundable. Cancellations made less than 24 hours before pickup may incur a cancellation fee.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Andrew's Airport Transfers</h3>
+                    <p>Your trusted partner for premium eco-friendly transfers in Sunshine Coast and South East QLD.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#fleet">Our Fleet</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#booking">Book Now</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Airport Transfers</a></li>
+                        <li><a href="#">Business Travel</a></li>
+                        <li><a href="#">Wedding Transport</a></li>
+                        <li><a href="#">Special Events</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +61 413 331 147</li>
+                        <li><i class="fas fa-envelope"></i> book@aatqld.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Sunshine Coast, QLD</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Andrew's Airport Transfers. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Login to Your Account</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+                <p class="form-footer">
+                    Don't have an account? <a href="#" onclick="showRegisterModal()">Register</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>

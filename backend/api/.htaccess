@@ -1,0 +1,25 @@
+# API Directory .htaccess
+# Ensure all API responses are JSON
+
+# Prevent directory listing
+Options -Indexes
+
+# Disable PHP error display
+php_flag display_errors Off
+php_flag log_errors On
+
+# Set JSON content type for all PHP files in API directory
+<IfModule mod_headers.c>
+    Header always set Content-Type "application/json; charset=UTF-8"
+    Header always set Access-Control-Allow-Origin "*"
+    Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header always set Access-Control-Allow-Headers "Content-Type, Authorization, X-Requested-With"
+</IfModule>
+
+# Handle OPTIONS preflight
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_METHOD} OPTIONS
+    RewriteRule ^(.*)$ - [R=200,L]
+</IfModule>
+

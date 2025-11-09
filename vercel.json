@@ -1,0 +1,39 @@
+{
+  "version": 2,
+  "name": "aat-booking-system",
+  "builds": [
+    {
+      "src": "frontend/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "backend/api/**/*.php",
+      "use": "vercel-php@0.6.0"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/backend/api/(.*)",
+      "dest": "/backend/api/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/frontend/$1"
+    }
+  ],
+  "env": {
+    "DB_HOST": "@db_host",
+    "DB_NAME": "@db_name",
+    "DB_USER": "@db_user",
+    "DB_PASS": "@db_pass",
+    "SENDGRID_API_KEY": "@sendgrid_api_key",
+    "GOOGLE_MAPS_API_KEY": "@google_maps_api_key",
+    "JWT_SECRET": "@jwt_secret"
+  },
+  "functions": {
+    "backend/api/**/*.php": {
+      "runtime": "vercel-php@0.6.0",
+      "maxDuration": 30
+    }
+  }
+}
